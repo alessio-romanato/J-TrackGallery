@@ -9,6 +9,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.9.38-fork.2/com_jtg.zip</downloadurl>
 		</downloads>
+		<sha256>4a2ad5360900a2b97d7b5e38b0d02b8d2f135bc50571fbbae169addda3cee0af</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -21,6 +22,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.9.38-fork.2/plg_jtrackgallery_maps.zip</downloadurl>
 		</downloads>
+		<sha256>f9520f21b1662659dc68b2e16512beee7856da3296319930bc186237cd263dbf</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -34,6 +36,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.9.38-fork.2/mod_jtrackgallery_latest.zip</downloadurl>
 		</downloads>
+		<sha256>89c5aa42260ce0be7e05e427201b6548d9c4a1471d03b9742747e451ecea70d3</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -47,6 +50,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.9.38-fork.2/mod_jtrackgallery_stats.zip</downloadurl>
 		</downloads>
+		<sha256>23e928849170a51e6c98d1e2e26917869a263ba5efbfdd833d62cfc83f45f2c6</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -60,6 +64,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.9.38-fork.2/mod_jtrackgallery_closest.zip</downloadurl>
 		</downloads>
+		<sha256>5831e9ff5543c48b444560ae937a901291f8eefc26ebf6037394ffaa011be15b</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>

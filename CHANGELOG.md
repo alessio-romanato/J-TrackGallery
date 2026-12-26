@@ -9,6 +9,8 @@ All changes are under GNU GPL v3; see gpl-3.0.txt.
 - Project links now point to this fork instead of upstream: administrator Info
   page, frontend footer, administrator language strings, plugin and module
   `authorUrl`, README and docs pages.
+- `autoupdate.xml`: added the SHA-256 checksum of each release asset, so
+  Joomla validates downloads (no checksum warning).
 
 ## 0.9.38 (v0.9.38-fork.1) - 2026-12-26
 
