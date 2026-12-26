@@ -3,6 +3,13 @@
 Changes of this fork with respect to upstream J!TrackGallery (branch J4-refactor).
 All changes are under GNU GPL v3; see gpl-3.0.txt.
 
+## 0.9.38 (v0.9.38-fork.2) - 2026-12-26
+
+### Changed
+- Project links now point to this fork instead of upstream: administrator Info
+  page, frontend footer, administrator language strings, plugin and module
+  `authorUrl`, README and docs pages.
+
 ## 0.9.38 (v0.9.38-fork.1) - 2026-12-26
 
 ### Changed

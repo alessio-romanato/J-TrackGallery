@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 defined('_JEXEC') or die('Restricted access');
@@ -80,7 +81,7 @@ if (version_compare(JVERSION,'4.0','lt'))
 				</tr>
 				<tr>
 					<td><?php echo Text::_('COM_JTG_CHANGELOG_PAGE');?>:</td>
-					<td><a href="https://mastervanleeuwen.github.io/J-TrackGallery/releasenotes/" target="_blank">https://mastervanleeuwen.github.io/J-TrackGallery/releasenotes</a>
+					<td><a href="https://github.com/alessio-romanato/J-TrackGallery/releases" target="_blank">https://github.com/alessio-romanato/J-TrackGallery/releases</a>
 					</td>
 				</tr>
 				<tr>
@@ -90,12 +91,12 @@ if (version_compare(JVERSION,'4.0','lt'))
 				</tr>
 				<tr>
 					<td><?php echo Text::_('COM_JTG_PROJECT_PAGE');?>:</td>
-					<td><a href="https://mastervanleeuwen.github.io/J-TrackGallery/" target="_blank">https://mastervanleeuwen.github.io/J-TrackGallery/</a>
+					<td><a href="https://github.com/alessio-romanato/J-TrackGallery" target="_blank">https://github.com/alessio-romanato/J-TrackGallery</a>
 					</td>
 				</tr>
 				<tr>
 					<td><?php echo Text::_('COM_JTG_SUPPORT');?>:</td>
-					<td><a href="https://github.com/mastervanleeuwen/J-TrackGallery/issues" target="_blank">https://github.com/mastervanleeuwen/J-TrackGallery/issues</a>
+					<td><a href="https://github.com/alessio-romanato/J-TrackGallery/issues" target="_blank">https://github.com/alessio-romanato/J-TrackGallery/issues</a>
 					</td>
 				</tr>
 				<tr>

@@ -13,8 +13,9 @@
  * @copyright   2015 J!TrackGallery, InJooosm and joomGPStracks teams
  *
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
- * @link        https://mastervanleeuwen.github.io/J-TrackGallery/ 
+ * @link        https://github.com/alessio-romanato/J-TrackGallery 
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\View\User;
