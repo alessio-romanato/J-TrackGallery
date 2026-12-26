@@ -9,7 +9,7 @@ All changes are under GNU GPL v3; see gpl-3.0.txt.
 - Version 0.10.0 for the component, plugin, modules and package manifests. The
   fork now uses its own version numbering (0.10.0, next 0.10.1, 0.11.0, ...).
 - `autoupdate.xml`: version 0.10.0; download URLs point to the release assets of
-  this fork (v0.10.0-fork.1).
+  this fork (v0.10.0-fork.1); SHA-256 checksum of each asset.
 
 ## 0.9.38 (v0.9.38-fork.2) - 2026-12-26
 
