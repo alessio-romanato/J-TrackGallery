@@ -3,6 +3,14 @@
 Changes of this fork with respect to upstream J!TrackGallery (branch J4-refactor).
 All changes are under GNU GPL v3; see gpl-3.0.txt.
 
+## 0.9.38 (v0.9.38-fork.1) - 2026-12-26
+
+### Changed
+- Version 0.9.38 for the component, plugin, modules and package manifests.
+- Update servers in the plugin and module manifests point to this fork.
+- `autoupdate.xml`: version 0.9.38; download URLs point to the release assets of
+  this fork (v0.9.38-fork.1); a single `targetplatform` entry matches Joomla 4, 5 and 6.
+
 ## 2026-12-26
 
 ### Added
