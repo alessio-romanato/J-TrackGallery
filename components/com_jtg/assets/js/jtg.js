@@ -1,8 +1,12 @@
+// @copyright (C) 2026 Alessio Romanato - Modifications to original component
 var jtgTemplateUrl = "";
 var jtgBaseUrl = "";
 var jtgView;
 var jtgMap;
+var jtgChart;
 var allpoints = [];
+var allpointDistances = [];
+var jtgGraphSync = null;
 
 // TODO: add waypoint, POI icons?
 
@@ -184,6 +188,12 @@ function drawTrack(trackData, addStartMarker = true, animatedCursor = false, col
 	}
 	jtgView.fit( gpsTracks.getSource().getExtent(), {padding: [50, 50, 50, 75]} );
 	jtgMap.addControl( new ol.control.ZoomToExtent( {extent: jtgView.calculateExtent()} ) );
+
+	// cumulative distances (meters) per track point, used to map chart points to track points
+	allpointDistances = [0];
+	for (var i = 1; i < allpoints.length; i++) {
+		allpointDistances.push(allpointDistances[i - 1] + ol.sphere.getDistance(allpoints[i - 1], allpoints[i]));
+	}
 
 	if (animatedCursor) {
 		animatedCursorLayer = new ol.layer.Vector({
@@ -582,9 +592,8 @@ function makeGraph(elementid, axes, series, distanceLabel, distanceUnits, clickL
 					point: {
 						events: {
 							mouseOver: function () {
-								if (animatedCursor) {
-									var index = this.series.processedXData.indexOf(this.x);
-									hover_profil_graph(animatedCursorLayer, animatedCursorIcon, allpoints, index, autocenter);
+								if (animatedCursor && typeof jtgHoverChartPoint === 'function') {
+									jtgHoverChartPoint(this);
 								}
 							}
 						}
@@ -601,7 +610,7 @@ function makeGraph(elementid, axes, series, distanceLabel, distanceUnits, clickL
 			tooltip: {
 				valueDecimals: 2,
 				formatter: function() {
-					var s = distanceLabel+' : '
+					var s = distanceLabel+': '
 						+ this.x + ' '
 						+ distanceUnits;
 					this.points.forEach( function(point) {
@@ -613,21 +622,14 @@ function makeGraph(elementid, axes, series, distanceLabel, distanceUnits, clickL
 				shared: true
 			},
 			legend: {
-				layout: 'vertical',
-				align: 'left',
-				x: 120,
-				verticalAlign: 'top',
-				y: 0,
-				floating: true,
-				labelFormatter: function() {
-					if (clickLabel.length) 
-						return this.name + ' (' + clickLabel + ')';
-					else
-						return this.name;
-				}
+				enabled: false
 			},
 			series: series
 		});
+		jtgChart = chart;
+		if (typeof initChartMapSync === 'function') {
+			initChartMapSync();
+		}
 	});
 }
 

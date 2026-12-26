@@ -5,7 +5,7 @@
 	<creationDate>22.04.2011</creationDate>
 	<license>GNU/GPLv3 http://www.gnu.org/licenses/gpl-3.0.html</license>
 	<authorEmail>mastervanleeuwen@gmail.com</authorEmail>
-	<authorUrl>https://mastervanleeuwen.github.io/J-TrackGallery/</authorUrl>
+	<authorUrl>https://github.com/alessio-romanato/J-TrackGallery</authorUrl>
 	<version>0.9.37</version>
 	<description>COM_JTG_DESCRIPTION</description>
 	<namespace path="src">Jtg\Component\Jtg</namespace>
@@ -100,7 +100,7 @@
 		</languages>
 	</administration>
 	<updateservers>
-		<server type="extension" priority="1" name="J!TrackGallery github update">https://raw.githubusercontent.com/mastervanleeuwen/J-TrackGallery/master/autoupdate.xml</server>
+		<server type="extension" priority="1" name="J!TrackGallery github update">https://raw.githubusercontent.com/alessio-romanato/J-TrackGallery/develop/autoupdate.xml</server>
 	</updateservers>
 	<params />
 	<modules />

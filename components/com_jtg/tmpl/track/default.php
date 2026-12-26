@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 // No direct access
@@ -22,7 +23,6 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\File;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Layout\FileLayout;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 
@@ -67,28 +67,6 @@ if ($maySeeSingleFile === true)
 		$gps_info = true;
 	}
 
-	$durationbox = (bool) $this->params->get("jtg_param_show_durationcalc");
-
-	if ($this->params->get('jtg_param_fb_share_button'))
-	{
-		echo "\n<div id=\"fb-root\"></div>\n";
-		if (!empty($this->params->get('jtg_param_fb_app_id')))
-		{
-			echo '<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v24.0&appId='.$this->params->get('jtg_param_fb_app_id')."\"></script>\n";
-		}
-		else {
-?>
-<script>(function(d, s, id) {
-var js, fjs = d.getElementsByTagName(s)[0];
-if (d.getElementById(id)) return;
-js = d.createElement(s); js.id = id;
-js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.0";
-fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'facebook-jssdk'));
-</script>
-<?php
-		}
-	}
 	//echo $this->map;
 
 	if ( !empty($this->imageList) && 
@@ -162,6 +140,39 @@ img.olTileImage {
 .olPopup img { max-width: none !important;
 }
 
+/* Card in stile elenco tracce */
+.jtg-card{background:#fff;border:1px solid #dee2e6;border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box}
+.gps-info.jtg-card{display:block}
+#profile.jtg-card{margin-top:1rem}
+.gps-subheadline{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#12406b;border:0;padding:0 0 .5rem}
+.jtg-info-rows{margin:0;padding:0}
+.jtg-info-rows dt{color:#6c757d;font-weight:400}
+.jtg-info-rows dd{margin:0;color:#212529;font-weight:600}
+.jtg-info-row{display:flex;justify-content:space-between;align-items:baseline;padding:.3rem 0}
+.jtg-info-row+.jtg-info-row{border-top:1px solid #eef0f2}
+.jtg-info-row+.jtg-info-level .jtg-info-row,
+.jtg-info-level+.jtg-info-row{border-top:1px solid #eef0f2}
+.jtg-level-toggle{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.jtg-info-level .jtg-info-row dd{margin-left:auto}
+.jtg-level-caret{display:inline-block;margin-left:.45rem;width:1.1rem;font-size:.95rem;line-height:1;color:#12406b;transition:transform .15s ease;text-align:right}
+.jtg-level-caret.open{transform:rotate(90deg)}
+.jtg-info-level .jtg-info-row{cursor:pointer}
+.jtg-info-level .jtg-info-row:hover{background:#f8f9fa}
+.jtg-level-body{display:flex;align-items:flex-start;gap:.5rem;padding:.4rem .1rem .5rem;font-size:.8rem;color:#212529}
+.jtg-level-body .jtg-legend__badge{margin-top:.05rem}
+.jtg-level-badge{display:inline-block;padding:.15rem .45rem;background:#e9ecef;color:#12406b;border:1px solid #12406b;border-radius:0;font-size:.75rem;font-weight:600;line-height:1.3;text-align:center}
+.jtg-legend{margin:1rem 0 0;border:1px solid #eef0f2;border-radius:10px;background:#f8f9fa;padding:.55rem .9rem .65rem}
+.jtg-legend__title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#6c757d;margin:0 0 .15rem}
+.jtg-legend__list{margin:.25rem 0 0;padding:0;list-style:none}
+.jtg-legend__item{display:flex;align-items:flex-start;gap:.5rem;margin:.25rem 0;font-size:.75rem;color:#212529}
+.jtg-legend__badge{display:inline-block;min-width:4rem;padding:.05rem .3rem;background:#e9ecef;color:#12406b;border:1px solid #dee2e6;font-size:.65rem;font-weight:600;line-height:1.3;text-align:center;flex:0 0 auto;margin-top:.05rem}
+.jtg-legend__text strong{font-weight:600}
+.jtg-legend__desc{color:#6c757d}
+.jtg-ele-icon{display:inline-block;margin-right:.2rem;color:#12406b;font-weight:700}
+.jtg-download{background:#12406b;border-color:#12406b;color:#fff;border-radius:10px;padding:.5rem 1.25rem;font-weight:600}
+.jtg-download:hover,.jtg-download:focus{background:#0d3054;border-color:#0d3054;color:#fff}
+.jtg-download-icon{margin-right:.4rem}
+
 </style>
 <center><div id="jtg_map" class="olMap"></div></center>
 	<div id="popup" class="ol-popup">
@@ -170,15 +181,20 @@ img.olTileImage {
 </div>
 <?php
 	echo $this->mapJS;
-	$sortedcats = JtgModel::getCatsData(true);
-	$catids = explode(',',$this->track->catid);
-	$usepace = is_numeric($catids[0])? $sortedcats[$catids[0]]->usepace: 0;
 	$graphJS = "";
-	if (isset($this->gpsTrack)) $graphJS = JtgMapHelper::parseGraphJS($this->gpsTrack, $this->cfg, $this->params, $usepace);
+	if (isset($this->gpsTrack))
+	{
+		// Solo altimetria: velocità/pace disattivate a livello di template
+		$graphParams = clone $this->params;
+		$graphParams->set('jtg_param_show_speedchart', 0);
+		$graphCfg = clone $this->cfg;
+		$graphCfg->charts_linec = '12406b';
+		$graphJS = JtgMapHelper::parseGraphJS($this->gpsTrack, $graphCfg, $graphParams, false);
+	}
 	if (!empty($graphJS))
 	{
 	?>
-<div id="profile" style="width: <?php echo $this->cfg->charts_width; ?>;" >
+<div id="profile" class="jtg-card" style="width: <?php echo $this->cfg->charts_width; ?>;" >
 	<div class="profile-img" id="elevation" style="width: 100%; height: <?php echo $this->cfg->charts_height; ?>;"></div>
 </div>
 	<?php
@@ -186,8 +202,127 @@ img.olTileImage {
 		echo '<div class="description"></div>'."\n";
 	}
 
-	if ($gps_info && isset($this->gpsTrack)){
-		echo JtgHelper::parseTrackInfo($this->track, $this->gpsTrack, $this->params, $this->cfg);
+$user = $app->getIdentity();
+$showDownload = $this->canDo->get('jtg.download') && (bool) $this->params->get("jtg_param_offer_download_gpx");
+	// card "Dettagli": righe altimetriche solo con dati GPS, il download è indipendente
+	$gpsInfo = $gps_info && isset($this->gpsTrack);
+	$levelBadge = '';
+	$dist = '';
+	if ($gpsInfo)
+	{
+		if ($this->cfg->uselevel && $this->track->level != "0")
+		{
+			$levelRaw = JtgHelper::formatLevel($this->track->level, $this->cfg);
+			$levelParts = explode(' - ', strip_tags((string) $levelRaw));
+			$levelLetter = trim(end($levelParts));
+			// in produzione le etichette livello includono la descrizione ("E (escursionistica)")
+			if (preg_match('/^\s*(EAI-PD|EAI-F|EEA|EE|E|T|F)\b/u', $levelLetter, $levelMatch))
+			{
+				$levelLetter = $levelMatch[1];
+			}
+			$levelDescriptions = JtgHelper::getLevelLegendFull();
+			$levelTitle = isset($levelDescriptions[$levelLetter])
+				? 'Difficoltà ' . $levelLetter . ' – ' . $levelDescriptions[$levelLetter][0]
+				: 'Livello di difficoltà';
+			// voce legenda per l'accordion del dettaglio: [nome, descrizione]
+			$levelEntry = isset($levelDescriptions[$levelLetter]) ? $levelDescriptions[$levelLetter] : null;
+			$levelBadge = '<span class="jtg-level-badge" title="' . $levelTitle . '" aria-label="' . $levelTitle . '">'
+				. htmlentities($levelLetter) . '</span>';
+		}
+		$dist = ($this->track->distance != "" && (float) $this->track->distance != 0)
+			? JtgHelper::getFormattedDistance($this->track->distance, '', $this->cfg->unit)
+			: '';
+	}
+
+	if ($gpsInfo || $showDownload)
+	{
+?>
+<script type="text/javascript">
+function toggleLevelLegend() {
+	var body = document.getElementById('level-legend-body');
+	if (!body) {
+		return;
+	}
+	var open = body.hidden;
+	body.hidden = !open;
+	var toggle = document.querySelector('.jtg-level-toggle');
+	if (toggle) {
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+	}
+	var caret = document.querySelector('.jtg-level-caret');
+	if (caret) {
+		caret.classList.toggle('open', open);
+	}
+}
+</script>
+<div class="gps-info-cont jtg-card">
+	<div class="gps-subheadline">Dettagli</div>
+<?php if ($gpsInfo) { ?>
+	<dl class="jtg-info-rows">
+<?php if ($levelBadge && $levelEntry) { ?>
+		<div class="jtg-info-level">
+		<div class="jtg-info-row" onclick="toggleLevelLegend();">
+			<dt>
+				<button type="button" class="jtg-level-toggle" aria-expanded="false" aria-controls="level-legend-body">
+					<?php echo Text::_('COM_JTG_LEVEL'); ?>
+				</button>
+			</dt>
+			<dd><?php echo $levelBadge; ?></dd>
+			<span class="jtg-level-caret" aria-hidden="true">&#9656;</span>
+		</div>
+		<div id="level-legend-body" class="jtg-level-body" hidden>
+			<span class="jtg-level-body-text"><strong><?php echo htmlentities($levelEntry[0]); ?></strong>
+			<span class="jtg-legend__desc">&mdash; <?php echo htmlentities($levelEntry[1]); ?></span></span>
+		</div>
+		</div>
+<?php } elseif ($levelBadge) { ?>
+		<div class="jtg-info-row">
+			<dt><?php echo Text::_('COM_JTG_LEVEL'); ?></dt>
+			<dd><?php echo $levelBadge; ?></dd>
+		</div>
+<?php } ?>
+<?php
+	// un solo dislivello diverso da 0: unica riga "Dislivello"
+	$eleAsc = (float) $this->track->ele_asc;
+	$eleDesc = (float) $this->track->ele_desc;
+?>
+<?php if ($eleAsc != 0) { ?>
+		<div class="jtg-info-row">
+			<dt><?php echo ($eleDesc == 0) ? 'Dislivello' : 'Dislivello positivo'; ?></dt>
+			<dd><span class="jtg-ele-icon" aria-hidden="true">&#8599;</span> <?php echo $eleAsc; ?> m</dd>
+		</div>
+<?php } ?>
+<?php if ($eleDesc != 0) { ?>
+		<div class="jtg-info-row">
+			<dt><?php echo ($eleAsc == 0) ? 'Dislivello' : 'Dislivello negativo'; ?></dt>
+			<dd><span class="jtg-ele-icon" aria-hidden="true">&#8600;</span> <?php echo $eleDesc; ?> m</dd>
+		</div>
+<?php } ?>
+<?php if ($dist) { ?>
+		<div class="jtg-info-row">
+			<dt>Distanza</dt>
+			<dd><?php echo $dist; ?></dd>
+		</div>
+<?php } ?>
+	</dl>
+<?php } ?>
+<?php if ($showDownload) { ?>
+	<!-- solo GPX convertito da J!TrackGallery: originale/KML/TCX disattivati a livello di template -->
+	<form name="adminForm" id="adminForm" method="post"
+		action="<?php echo Route::_("index.php?option=com_jtg&controller=track&task=download"); ?>">
+		<div class="block-text">
+			<button class="btn btn-primary jtg-download" type="button" onclick="download('gpx')">
+				<span class="jtg-download-icon" aria-hidden="true">&#8681;</span> Download GPX</button>
+			<?php echo HTMLHelper::_('form.token') . "\n"; ?>
+			<input type="hidden" name="format" id="format" value="gpx" />
+			<input type="hidden" name="option" value="com_jtg" />
+			<input type="hidden" name="id" value="<?php echo $this->track->id; ?>" />
+			<input type="hidden" name="task" value="" />
+		</div>
+	</form>
+<?php } ?>
+</div>
+<?php
 	}
 	echo "<div class=\"description\">\n";
 	if ($this->cfg->usevote == 1)
@@ -241,21 +376,8 @@ img.olTileImage {
   		echo "<a name=\"jtg_param_header_rating\"></a>";
 	}
 
-	if ($this->params->get('jtg_param_fb_share_button'))
-	{
-?>
-<div class="fb-share-button" data-href="<?php echo Uri::getInstance()->toString()?>" data-layout="button" data-size="small" style="padding: 0 15px">
-<?php
-		if (!empty($this->params->get('jtg_param_fb_app_id')))
-		{
-			echo '<a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u='.urlencode(Uri::getInstance()->toString()).'&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>'."\n";
-		}
-?>
-</div>
-<?php
-	}
-?>
- </div>
+	?>
+  </div>
 
 <div class="no-float"></div>
 
@@ -263,8 +385,7 @@ img.olTileImage {
 
 if ($this->track->description)
 {
-	echo $this->parseTemplate("subheadline", Text::_('COM_JTG_DESCRIPTION'), "jtg_param_header_description");
-	//TODO: add <div="description"> + close tag?
+	// senza headline "Descrizione": solo il testo
 	echo $this->parseTemplate("description", $this->track->description);
 }
 else
@@ -272,99 +393,6 @@ else
 	echo '<a name="jtg_param_header_description"></a>';
 }
 
-$user = $app->getIdentity();
-if ($this->canDo->get('jtg.download'))
-{
-	$download_buttons ='';
-	echo "<div class=\"gps-info\"> <div class=\"gps-subheadline\">".
-          Text::_('COM_JTG_DOWNLOAD')."</div>";
-	if ( (bool) $this->params->get("jtg_param_offer_download_original") )
-	{
-		$ext = strtoupper(File::getExt($this->track->file));
-		$download_buttons .= "<button class=\"btn btn-secondary jtg-download\" type=\"button\"
-		onclick=\"download('original')\">
-		$ext ". Text::_('COM_JTG_ORIGINAL_FILE') ."</button>";
-	}
-
-	if ( (bool) $this->params->get("jtg_param_offer_download_gpx") )
-	{
-		$download_buttons .= "<button class=\"btn btn-secondary jtg-download\" type=\"button\"
-		onclick=\"download('gpx')\">
-		GPX " . Text::_('COM_JTG_CONVERTED_FILE') ."</button>";
-	}
-
-	if ( (bool) $this->params->get("jtg_param_offer_download_kml") )
-	{
-		$download_buttons .= "<button class=\"btn btn-secondary jtg-download\" type=\"button\"
-		onclick=\"download('kml')\">
-		KML " . Text::_('COM_JTG_CONVERTED_FILE') . "</button>";
-	}
-
-	if ( (bool) $this->params->get("jtg_param_offer_download_tcx") )
-	{
-		$download_buttons .= "<button class=\"btn btn-secondary jtg-download\" type=\"button\"
-		onclick=\"download('tcx')\">
-		TCX " . Text::_('COM_JTG_CONVERTED_FILE') . "</button>";
-	}
-?>
-
-<form name="adminForm" id="adminForm" method="post"
-	action="<?php echo Route::_("index.php?option=com_jtg&controller=track&task=download"); ?>">
-
-	<div class="block-text"> <label for="format"><?php echo Text::_('COM_JTG_DOWNLOAD_THIS_TRACK'); ?>&nbsp;</label>
-    	<?php echo $download_buttons;?>
-		<?php echo HTMLHelper::_('form.token') . "\n"; ?>
-	<input type="hidden" name="format" id="format" value="original" />
-	<input type="hidden" name="option" value="com_jtg" /> <input
-		type="hidden" name="id" value="<?php echo $this->track->id; ?>" /> 
-    <input type="hidden" name="task" value="" />
-</div>
-</form>
-</div>
-
-<?php
-}
-
-if ( ($durationbox) AND ($this->track->distance != "") AND ((float) $this->track->distance != 0))
-    {
-?>
-						<div class="gps-info">
-						<!-- <div id="count-box"> -->
-							<div class="gps-subheadline">
-							 <?php echo Text::_('COM_JTG_TIMECOUNT'); ?>
-							</div>
-						<?php if ($this->gpsTrack->speedDataExists)
-						{ ?>
-								<div class="block-text"> <label class="timecalc" for="pace"> <?php echo Text::_('COM_JTG_AVG_SPEED_FROM_PACE'); ?>
-								</label> <input type="text" name="pace" id="pace" value=""
-									size="4" />
-								<?php echo '(' . Text::_('COM_JTG_PACE_UNIT_' . strtoupper($this->cfg->unit)) . ')'; ?>
-							    <input type="button" name="button" class="btn btn-sm btn-secondary"
-									value="<?php echo Text::_('JSUBMIT'); ?>"
-									onclick="getAvgTimeFromPace(document.getElementById('pace').value,<?php echo $this->track->distance; ?>,
-									<?php echo '\'' . Text::_('COM_JTG_SEPARATOR_DEC') . '\''; ?>);" /> 
-								</div>
-						<?php } ?>
-							
-								<div class="block-text"> <label class="timecalc" for="speed"><?php echo Text::_('COM_JTG_AVG_SPEED'); ?></label>
-								 <input type="text" name="speed" id="speed" value=""
-									size="4" />
-								<?php echo '(' . Text::_('COM_JTG_SPEED_UNIT_' . strtoupper($this->cfg->unit)) . ')'; ?>
-							
-								<input type="button" name="button" class="btn btn-sm btn-secondary"
-									value="<?php echo Text::_('JSUBMIT'); ?>"
-									onclick="getAvgTime(document.getElementById('speed').value,<?php echo $this->track->distance; ?>,
-									<?php echo '\'' . Text::_('COM_JTG_SEPARATOR_DEC') . '\''; ?>);" />
-								</div>
-									
-								<div class="block-text">
-								<label class="timecalc" for="time"><?php echo Text::_('COM_JTG_ESTIMATED_TIME'); ?></label>
-							    <input type="text" name="time" id="time" value=""
-									size="9" readonly="readonly" />
-								</div>
-						</div>
-<?php
-}
 if ($this->params->get('jtg_param_navigate_start_button'))
 {
 ?>
@@ -376,9 +404,6 @@ class="btn btn-secondary" target="blank_">
 </div>
 <?php
 }
-$this->tagLayout = new FileLayout('joomla.content.tags');
-echo $this->tagLayout->render($this->tags);
-
 if (($this->imageList) AND ( $this->cfg->gallery != "none" ))
 {
 	echo $this->parseTemplate('subheadline', Text::_('COM_JTG_GALLERY'), 'jtg_param_header_gallery');
@@ -505,7 +530,7 @@ else
 	}
 	if ($this->canDo->get('core.delete')) {
 ?>
-  <a href="<?php echo Route::_('index.php?option=com_jtg&controller=track&task=delete&id='.$this->id); ?>"
+  <a href="<?php echo Route::_('index.php?option=com_jtg&controller=track&task=delete&id=').$this->id; ?>"
                onclick="return confirm('<?php echo Text::_('COM_JTG_VALIDATE_DELETE_TRACK')?>')">
   <button class="btn btn-danger" type="button">
     <?php echo Text::_('JACTION_DELETE'); ?>

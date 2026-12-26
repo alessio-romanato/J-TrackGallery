@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 // No direct access
@@ -431,6 +432,9 @@ if ($this->cfg->access == 1)
 			<br />
 			<button class="btn btn-primary" type="button" onclick="<?php echo $buttonaction; ?>">
 				<?php echo $buttontext; ?>
+			</button>
+			<button class="btn btn-danger" type="button" onclick="Joomla.submitbutton('reset')">
+				<?php echo Text::_('COM_JTG_RESET') ?>
 			</button>
 			<?php
 			if (isset($this->id) && !empty($this->track->title))

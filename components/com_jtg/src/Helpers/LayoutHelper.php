@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\Helpers;
@@ -95,15 +96,10 @@ class LayoutHelper
 		$geoloc = '';
 		if (Factory::getApplication()->getParams()->get('jtg_overview_geoloc')) $geoloc = '&geoloc=1';
 		$navi .= '<div class="navi-part"><a href="' .
-				Route::_("index.php?option=com_jtg&view=jtg&introtext=1".$geoloc) .
-				'">' . Text::_('COM_JTG_OVERVIEW') . '</a></div>';
-		if (ComponentHelper::getParams("com_jtg")->get('jtg_param_use_cats'))
-		{
-			$navi .= '<div class="navi-part"><a href="' .
-				Route::_("index.php?option=com_jtg&view=categories&layout=default") . '">' . Text::_('COM_JTG_CATS') . '</a></div>';
-		}
-		$navi .= '<div class="navi-part"><a href="' .
 				Route::_("index.php?option=com_jtg&view=files&layout=list") . '">' . Text::_('COM_JTG_TRACKS') . '</a></div>';
+		$navi .= '<div class="navi-part"><a href="' .
+				Route::_("index.php?option=com_jtg&view=jtg&introtext=1".$geoloc) .
+				'">' . Text::_('COM_JTG_MAP') . '</a></div>';
 
 		$user = Factory::getApplication()->getIdentity();
 		if ($user->get('id'))

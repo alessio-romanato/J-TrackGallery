@@ -12,6 +12,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        https://github.com/mastervanleeuwen/J-TrackGallery
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\View\Track;
@@ -208,7 +209,8 @@ class HtmlView extends JtgView
 			$document->addScript( Uri::root(true) . '/components/com_jtg/assets/js/jtg.js',array('version'=>'auto'));
 			$document->addScript( Uri::root(true) . '/components/com_jtg/assets/js/geolocation.js',array('version'=>'auto'));
 			if ($this->params->get('jtg_param_disable_map_animated_cursor') == 0) {
-				$document->addScript(Uri::root(true) . '/components/com_jtg/assets/js/animatedCursor.js');
+				// busta cache ad ogni load: il file non ha fingerprint
+				$document->addScript(Uri::root(true) . '/components/com_jtg/assets/js/animatedCursor.js', array('version' => time()));
 			}
 			$this->track = $model->getItem( $this->id );
 			if (!$this->track) {

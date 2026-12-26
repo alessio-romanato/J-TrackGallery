@@ -5,10 +5,10 @@
  <creationDate>22.04.2011</creationDate>
  <license>GNU/GPLv3 http://www.gnu.org/licenses/gpl-3.0.html</license>
  <authorEmail>mastervanleeuwen@gmail.com</authorEmail>
- <authorUrl>https://mastervanleeuwen.github.io/J-TrackGallery/</authorUrl>
+ <authorUrl>https://github.com/alessio-romanato/J-TrackGallery</authorUrl>
  <packagename>jtrackgallery</packagename>
  <version>0.9.35</version>
- <url>https://mastervanleeuwen.github.io/J-TrackGallery/</url>
+ <url>https://github.com/alessio-romanato/J-TrackGallery</url>
  <description>J!Track Gallery integrates your GPS tracks (GPX, KML) in Joomla. It shows Tracks and Waypoints on various Maps. Registered Users can upload their own tracks.</description>
  <files folder="">
    <file type="module" id="mod_jtrackgallery_latest" client="site">mod_jtrackgallery_latest.zip</file>
@@ -18,6 +18,6 @@
    <file type="plugin" group="content" id="jtrackgallery_maps" >plg_jtrackgallery_maps.zip</file>
  </files>
  <updateservers>
-   <server type="extension" priority="1" name="J!Track Gallery github update">https://raw.githubusercontent.com/mastervanleeuwen/J-TrackGallery/master/autoupdate.xml</server>
+   <server type="extension" priority="1" name="J!Track Gallery github update">https://raw.githubusercontent.com/alessio-romanato/J-TrackGallery/develop/autoupdate.xml</server>
  </updateservers>
  </extension>

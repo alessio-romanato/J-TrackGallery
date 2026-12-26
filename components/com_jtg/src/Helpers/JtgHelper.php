@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 
@@ -1454,6 +1455,71 @@ static public function autoRotateImage($image) {
 
 
 		return $selectedlevel . "/" . ($i - 1) . " - " . Text::_(trim($selectedtext));
+	}
+
+	/**
+	 * Scala CAI con nome e descrizione breve (fonte: commissioni escursionismo CAI).
+	 *
+	 * @return array sigla => [nome, descrizione]
+	 */
+	static public function getLevelLegendFull()
+	{
+		return array(
+			'T' => array('Turistico',
+				'Percorsi su carrarecce, mulattiere o sentieri evidenti: nessun problema di orientamento, pendenze e dislivelli modesti.'),
+			'E' => array('Escursionistico',
+				'Sentieri o tracce evidenti su terreno vario, a volte ripidi: servono senso di orientamento, esperienza di base e calzature adeguate.'),
+			'EE' => array('Escursionisti esperti',
+				'Terreno impervio o scosceso, pendii ripidi e scivolosi, brevi nevai: richiede capacità di muoversi in montagna.'),
+			'EEA' => array('Escursionisti esperti con attrezzatura',
+				'Tratti attrezzati o ferrate: necessari imbrago, set da ferrata ed esperienza alpinistica.'),
+			'F' => array('Alpinistico',
+				'Arrampicata facile su roccia: occorre scegliere gli appoggi; richiede esperienza alpinistica.'),
+			'EAI-F' => array('Escursionismo in ambiente innevato - facile',
+				'Racchette da neve su pendenze medie sotto i 10°: tracciati ampi, pericolo valanghe molto ridotto.'),
+			'EAI-PD' => array('Escursionismo in ambiente innevato - poco difficile',
+				'Racchette da neve su pendenze medie tra 10° e 15°: possibili pendii valanghivi, necessari ARTVA, pala e sonda.'),
+		);
+	}
+
+	/**
+	 * Scala CAI: sigla e nome, condivise da badge e tooltip.
+	 *
+	 * @return array
+	 */
+	static public function getLevelLegend()
+	{
+		$levels = array();
+
+		foreach (self::getLevelLegendFull() as $level => $item)
+		{
+			$levels[$level] = $item[0];
+		}
+
+		return $levels;
+	}
+
+	/**
+	 * Legenda della difficoltà, sempre visibile, condivisa da elenco e dettaglio.
+	 *
+	 * @return string
+	 */
+	static public function getLevelLegendHtml()
+	{
+		$html = '<div class="jtg-legend">'
+			. '<div class="jtg-legend__title">' . Text::_('COM_JTG_LEVEL_LEGEND') . '</div>'
+			. '<ul class="jtg-legend__list">';
+
+		foreach (self::getLevelLegendFull() as $level => $item)
+		{
+			$html .= '<li class="jtg-legend__item">'
+				. '<span class="jtg-legend__badge">' . htmlentities($level) . '</span>'
+				. '<span class="jtg-legend__text"><strong>' . htmlentities($item[0]) . '</strong>'
+				. ' <span class="jtg-legend__desc">&mdash; ' . htmlentities($item[1]) . '</span></span>'
+				. '</li>';
+		}
+
+		return $html . '</ul></div>';
 	}
 
 	/**

@@ -14,6 +14,7 @@
  * @link        http://jtrackgallery.net/
  *
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\Model;
@@ -21,6 +22,7 @@ namespace Jtg\Component\Jtg\Site\Model;
 // No direct access
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Language\Text;
@@ -49,9 +51,13 @@ class JtgModel extends ListModel
 				'search',
 				'mindist',
 				'maxdist',
-				'tag',
-				'trackcat',
-				'tracklevel');
+				'minele',
+				'maxele',
+				'tag');
+			$params = ComponentHelper::getParams('com_jtg');
+			if ($params->get('jtg_param_use_cat')) $config['filter_fields'][] = 'trackcat';
+			$cfg = JtgHelper::getConfig();
+			if ($cfg->uselevel) $config['filter_fields'][] = 'tracklevel';
 		}
 		parent::__construct($config);
 	}
@@ -128,7 +134,11 @@ class JtgModel extends ListModel
       $mindist = $this->getState('filter.mindist');
       if (!empty($mindist)) $query->where("distance>".$mindist);
       $maxdist = $this->getState('filter.maxdist');
-      if (!empty($maxdist)) $query->where("distance<".$maxdist);
+      if (!empty($maxdist)) $query->where("distance<=".$maxdist);
+      $minele = $this->getState('filter.minele');
+      if (!empty($minele)) $query->where("a.ele_asc>=" . (int) $minele);
+      $maxele = $this->getState('filter.maxele');
+      if (!empty($maxele)) $query->where("a.ele_asc<=" . (int) $maxele);
 
       //error_log($db->replacePrefix( (string) $query ));//debug
 

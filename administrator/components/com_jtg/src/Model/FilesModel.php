@@ -14,6 +14,7 @@
  * @link        http://jtrackgallery.net/
  *
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Administrator\Model;
@@ -440,6 +441,138 @@ class FilesModel extends AdminModel
 	}
 
 	/**
+	 * foto associate ai waypoint della traccia (#__jtg_wpt_photos)
+	 *
+	 * @param   integer  $trackId  Track id
+	 *
+	 * @return  array  mappa GPSData::wptKey(lat, lon) => photo_id
+	 */
+	public function getWptPhotos($trackId)
+	{
+		$wptPhotos = array();
+		$db = $this->getDbo();
+
+		try
+		{
+			$query = "SELECT wpt_lat, wpt_lon, photo_id FROM #__jtg_wpt_photos WHERE track_id = " . (int) $trackId;
+			$db->setQuery($query);
+			$rows = $db->loadObjectList();
+		}
+		catch (\Throwable $e)
+		{
+			// Tabella non ancora creata (file deployati prima della tabella)
+			return $wptPhotos;
+		}
+
+		if ($rows)
+		{
+			foreach ($rows as $row)
+			{
+				$wptPhotos[GPSData::wptKey($row->wpt_lat, $row->wpt_lon)] = (int) $row->photo_id;
+			}
+		}
+
+		return $wptPhotos;
+	}
+
+	/**
+	 * salva le foto associate ai waypoint della traccia (idempotente: cancella e reinserisce)
+	 *
+	 * @param   integer  $trackId  Track id
+	 *
+	 * @return  void
+	 */
+	private function saveWptPhotos($trackId)
+	{
+		$input = Factory::getApplication()->input;
+
+		// Il blocco «Foto sui punti di passaggio» invia sempre wptphotos_sent:
+		// senza questo campo (altre chiamate a updateFile) le associazioni non si toccano.
+		if (!$input->getInt('wptphotos_sent', 0))
+		{
+			return;
+		}
+
+		$trackId = (int) $trackId;
+		$db = $this->getDbo();
+		$wptphoto = $input->get('wptphoto', array(), 'array');
+		$wptname = $input->get('wptname', array(), 'array');
+
+		// Foto valide: solo #__jtg_photos della stessa traccia
+		$query = "SELECT id FROM #__jtg_photos WHERE trackID = " . $trackId;
+		$db->setQuery($query);
+		$validPhotos = array_map('intval', (array) $db->loadColumn());
+
+		$rows = array();
+		if (is_array($wptphoto))
+		{
+			foreach ($wptphoto as $key => $photoId)
+			{
+				$photoId = (int) $photoId;
+
+				if ($photoId < 1 || !in_array($photoId, $validPhotos, true))
+				{
+					continue;
+				}
+
+				if (!preg_match('/^(-?\d+)_(-?\d+)$/', $key, $m))
+				{
+					continue;
+				}
+
+				$lat6 = (int) $m[1];
+				$lon6 = (int) $m[2];
+
+				if ($lat6 < -90000000 || $lat6 > 90000000 || $lon6 < -180000000 || $lon6 > 180000000)
+				{
+					continue;
+				}
+
+				$name = '';
+				if (is_array($wptname) && isset($wptname[$key]) && is_string($wptname[$key]))
+				{
+					$name = trim($wptname[$key]);
+					$name = function_exists('mb_substr') ? mb_substr($name, 0, 255) : substr($name, 0, 255);
+				}
+
+				$rows[$key] = array(
+					'lat' => sprintf('%.6F', $lat6 / 1000000),
+					'lon' => sprintf('%.6F', $lon6 / 1000000),
+					'name' => $name,
+					'photo' => $photoId,
+				);
+			}
+		}
+
+		try
+		{
+			$db->setQuery("DELETE FROM #__jtg_wpt_photos WHERE track_id = " . $trackId);
+			$db->execute();
+		}
+		catch (\Throwable $e)
+		{
+			return;
+		}
+
+		foreach ($rows as $row)
+		{
+			$query = "INSERT INTO #__jtg_wpt_photos (track_id, wpt_lat, wpt_lon, wpt_name, photo_id) VALUES ("
+				. $trackId . ", " . $db->quote($row['lat']) . ", " . $db->quote($row['lon']) . ", "
+				. $db->quote($row['name']) . ", " . (int) $row['photo'] . ")";
+
+			try
+			{
+				$db->setQuery($query);
+				$db->execute();
+			}
+			catch (\Throwable $e)
+			{
+				// Associazione duplicata o errore DB: il salvataggio traccia non si blocca
+			}
+		}
+	}
+
+	/**
 	 * function_description
 	 *
 	 * @param   string  $id  param_description
@@ -616,6 +749,17 @@ class FilesModel extends AdminModel
 				$this->setError($this->_db->getErrorMsg());
 
 				return false;
+			}
+
+			// Elimina anche le associazioni foto-waypoint delle tracce cancellate
+			try
+			{
+				$this->_db->setQuery('DELETE FROM #__jtg_wpt_photos WHERE track_id IN ( ' . $cids . ' )');
+				$this->_db->execute();
+			}
+			catch (\Throwable $e)
+			{
+				// Tabella #__jtg_wpt_photos assente: nessuna associazione da pulire
 			}
 		}
 
@@ -1599,6 +1743,16 @@ class FilesModel extends AdminModel
 				{
 					echo $db->stderr();
 				}
+
+				// Rimuove l'eventuale associazione foto-waypoint della foto eliminata
+				try
+				{
+					$db->setQuery("DELETE FROM #__jtg_wpt_photos WHERE photo_id = " . (int) $image->id);
+					$db->execute();
+				}
+				catch (\Throwable $e)
+				{
+				}
 			}
 			// Set image title
 			$img_title = $input->get('img_title_' . $image->id, '', 'string');
@@ -1665,6 +1819,8 @@ class FilesModel extends AdminModel
 
 			return false;
 		}
+
+		$this->saveWptPhotos($id);
 
 		return true;
 	}

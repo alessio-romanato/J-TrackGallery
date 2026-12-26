@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\Field;
@@ -63,7 +64,6 @@ class TracklevelField extends ListField
 			if (trim($level) != "")
 			{
 				$label = Text::_(trim($level));
-				if ($i != 0) $label = $i.' - '.$label;
 				$options[] = (object) array('value' => $i, 'text' => $label);
 				$i++;
 			}

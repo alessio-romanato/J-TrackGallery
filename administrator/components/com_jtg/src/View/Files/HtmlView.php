@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Administrator\View\Files;
@@ -682,6 +683,7 @@ class HtmlView extends JtgView
 			$lists['uid'] = HTMLHelper::_('list.users', 'uid', $track->uid, 1, 'class="form-select"', 'name', 0);
 
 			$imagelist = $model->getImages($id);
+			$this->wptPhotos = $model->getWptPhotos($id);
 
 			$img_path = Uri::root() . 'images/jtrackgallery/uploaded_tracks_images/track_' . $id . '/';
 			

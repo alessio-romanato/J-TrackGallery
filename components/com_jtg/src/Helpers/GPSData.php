@@ -13,6 +13,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\Helpers;
@@ -815,8 +816,8 @@ class GPSData
 					{
 						// This is a route segment with 2 or more points
 						$this->isRoute = true;
-						$this->route[$this->routeCount] = new \stdClass;
-						$this->route[$this->routeCount]->description = '';
+						$this->route[$this->trackCount] = new \stdClass;
+						$this->route[$this->trackCount]->description = '';
 						if ($trackname != '')
 						{
 							$this->route[$this->routeCount]->trackname = $trackname;
@@ -1460,11 +1461,26 @@ class GPSData
 	}
 
 	/**
+	 * Chiave coordinata waypoint per le associazioni foto (#__jtg_wpt_photos).
+	 * Interi a 6 decimali: evita il punto, che PHP converte in underscore nei nomi dei campi POST.
+	 *
+	 * @param   float  $lat  latitudine
+	 * @param   float  $lon  longitudine
+	 *
+	 * @return string
+	 */
+	public static function wptKey($lat, $lon)
+	{
+		return (int) round((float) $lat * 1000000) . '_' . (int) round((float) $lon * 1000000);
+	}
+
+	/**
 	 * function_description
 	 *
+	 * @param   array  $wptPhotos  mappa wptKey => HTML foto da mostrare nel popup del waypoint
 	 * @return (int) Anzahl
 	 */
-	public function parseWPs()
+	public function parseWPs($wptPhotos = array())
 	{
 		if ( empty($this->wps))
 		{
@@ -1515,6 +1531,13 @@ class GPSData
 			{
 				// TODO unit in elevation !!
 				$wpcode .= "<br /><b>" . Text::_('COM_JTG_ELEVATION') . " :</b> " . round((float)$wp->ele, 1) . " m<small>";
+			}
+
+			// Foto associata al waypoint (HTML già escapato da JtgMapHelper::parseWptPhotos)
+			$wptKey = self::wptKey($wp->lat, $wp->lon);
+			if (!empty($wptPhotos[$wptKey]))
+			{
+				$wpcode .= $wptPhotos[$wptKey];
 			}
 			
 			if (isset($wpJSicons[$sym])) {

@@ -14,6 +14,7 @@
  * @license     http://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3
  * @link        http://jtrackgallery.net/
  *
+ * @copyright (C) 2026 Alessio Romanato - Modifications to original component
  */
 
 namespace Jtg\Component\Jtg\Site\Helpers;
@@ -57,6 +58,90 @@ class JtgMapHelper {
 		if ($params->get('jtg_param_show_mouselocation')) $map .= "	jtgMap.addControl(new ol.control.MousePosition( {coordinateFormat: ol.coordinate.createStringXY(4), projection: 'EPSG:4326' } ));\n";
 		if ($params->get('jtg_param_show_panzoombar')) $map .= "	jtgMap.addControl(new ol.control.ZoomSlider());\n";
 		return $map;
+	}
+
+	/**
+	 * HTML delle foto associate ai waypoint della traccia, per il popup della mappa.
+	 *
+	 * @param   integer  $trackid    track ID in database
+	 * @param   gpsClass $gpsTrack   parsed GPS file
+	 * @param   array    $imageList  immagini della traccia (#__jtg_photos)
+	 *
+	 * @return array mappa GPSData::wptKey(lat, lon) => HTML della foto
+	 */
+	static public function parseWptPhotos($trackid, $gpsTrack, $imageList)
+	{
+		$wptPhotos = array();
+		$trackid = (int) $trackid;
+
+		if ($trackid < 1 || empty($imageList) || empty($gpsTrack->wps))
+		{
+			return $wptPhotos;
+		}
+
+		$db = Factory::getContainer()->get('DatabaseDriver');
+
+		try
+		{
+			$query = $db->getQuery(true);
+			$query->select($db->quoteName(array('wpt_lat', 'wpt_lon', 'photo_id')))
+				->from($db->quoteName('#__jtg_wpt_photos'))
+				->where($db->quoteName('track_id') . ' = ' . $trackid);
+			$db->setQuery($query);
+			$rows = $db->loadObjectList();
+		}
+		catch (\Throwable $e)
+		{
+			// Tabella #__jtg_wpt_photos non ancora creata (file deployati prima della tabella)
+			return $wptPhotos;
+		}
+
+		if (!$rows)
+		{
+			return $wptPhotos;
+		}
+
+		$photosById = array();
+		foreach ($imageList as $image)
+		{
+			$photosById[(int) $image->id] = $image;
+		}
+
+		$httppath = Uri::root() . 'images/jtrackgallery/uploaded_tracks_images/track_' . $trackid . '/';
+		$folder = JPATH_SITE . '/images/jtrackgallery/uploaded_tracks_images/track_' . $trackid . '/';
+
+		foreach ($rows as $row)
+		{
+			$photoId = (int) $row->photo_id;
+			if (!isset($photosById[$photoId]))
+			{
+				continue;
+			}
+			$image = $photosById[$photoId];
+			$thumb = 'thumbs/thumb1_' . $image->filename;
+
+			if (File::exists($folder . $thumb))
+			{
+				$thumbUrl = $httppath . 'thumbs/' . rawurlencode('thumb1_' . $image->filename);
+			}
+			else
+			{
+				// Miniatura assente: fallback all'immagine intera (stessa logica del layout traccia)
+				$thumbUrl = $httppath . rawurlencode($image->filename);
+			}
+
+			$fullUrl = $httppath . rawurlencode($image->filename);
+			$alt = (!empty($image->title)) ? $image->title : $image->filename;
+
+			// Solo doppi apici: l'HTML finisce in una stringa JS tra apici singoli (GPSData::parseWPs)
+			$html = '<br><a href="' . htmlspecialchars($fullUrl, ENT_QUOTES) . '" target="_blank" rel="noopener">'
+				. '<img src="' . htmlspecialchars($thumbUrl, ENT_QUOTES) . '" alt="' . htmlspecialchars($alt, ENT_QUOTES) . '"'
+				. ' style="max-height:120px;max-width:100%;margin-top:4px"></a>';
+
+			$wptPhotos[GPSData::wptKey($row->wpt_lat, $row->wpt_lon)] = $html;
+		}
+
+		return $wptPhotos;
 	}
 
 	/**
@@ -153,7 +238,8 @@ class JtgMapHelper {
 			$map .= "\t".$geoImgsArrayJS;	
 			$map .= "\n	addGeoPhotos(geoImages);\n";
    	}
-		$map .= $gpsTrack->parseWPs();
+		$wptPhotos = self::parseWptPhotos($trackid, $gpsTrack, $imageList);
+		$map .= $gpsTrack->parseWPs($wptPhotos);
 		if ($makepreview) $map .= "	addPreviewTrigger();\n";
 		$map .= "</script>\n";
 		return $map;
