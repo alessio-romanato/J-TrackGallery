@@ -1458,27 +1458,20 @@ static public function autoRotateImage($image) {
 	}
 
 	/**
-	 * Scala CAI con nome e descrizione breve (fonte: commissioni escursionismo CAI).
+	 * Difficulty levels: code, name and short description from language keys.
 	 *
 	 * @return array sigla => [nome, descrizione]
 	 */
 	static public function getLevelLegendFull()
 	{
 		return array(
-			'T' => array('Turistico',
-				'Percorsi su carrarecce, mulattiere o sentieri evidenti: nessun problema di orientamento, pendenze e dislivelli modesti.'),
-			'E' => array('Escursionistico',
-				'Sentieri o tracce evidenti su terreno vario, a volte ripidi: servono senso di orientamento, esperienza di base e calzature adeguate.'),
-			'EE' => array('Escursionisti esperti',
-				'Terreno impervio o scosceso, pendii ripidi e scivolosi, brevi nevai: richiede capacità di muoversi in montagna.'),
-			'EEA' => array('Escursionisti esperti con attrezzatura',
-				'Tratti attrezzati o ferrate: necessari imbrago, set da ferrata ed esperienza alpinistica.'),
-			'F' => array('Alpinistico',
-				'Arrampicata facile su roccia: occorre scegliere gli appoggi; richiede esperienza alpinistica.'),
-			'EAI-F' => array('Escursionismo in ambiente innevato - facile',
-				'Racchette da neve su pendenze medie sotto i 10°: tracciati ampi, pericolo valanghe molto ridotto.'),
-			'EAI-PD' => array('Escursionismo in ambiente innevato - poco difficile',
-				'Racchette da neve su pendenze medie tra 10° e 15°: possibili pendii valanghivi, necessari ARTVA, pala e sonda.'),
+			'T' => array(Text::_('COM_JTG_LEVEL_NAME_T'), Text::_('COM_JTG_LEVEL_DESC_T')),
+			'E' => array(Text::_('COM_JTG_LEVEL_NAME_E'), Text::_('COM_JTG_LEVEL_DESC_E')),
+			'EE' => array(Text::_('COM_JTG_LEVEL_NAME_EE'), Text::_('COM_JTG_LEVEL_DESC_EE')),
+			'EEA' => array(Text::_('COM_JTG_LEVEL_NAME_EEA'), Text::_('COM_JTG_LEVEL_DESC_EEA')),
+			'F' => array(Text::_('COM_JTG_LEVEL_NAME_F'), Text::_('COM_JTG_LEVEL_DESC_F')),
+			'EAI-F' => array(Text::_('COM_JTG_LEVEL_NAME_EAI_F'), Text::_('COM_JTG_LEVEL_DESC_EAI_F')),
+			'EAI-PD' => array(Text::_('COM_JTG_LEVEL_NAME_EAI_PD'), Text::_('COM_JTG_LEVEL_DESC_EAI_PD')),
 		);
 	}
 

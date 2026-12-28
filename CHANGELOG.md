@@ -3,6 +3,15 @@
 Changes of this fork with respect to upstream J!TrackGallery (branch J4-refactor).
 All changes are under GNU GPL v3; see gpl-3.0.txt.
 
+## Unreleased
+
+### Changed
+- Difficulty legend: level names and descriptions in
+  `JtgHelper::getLevelLegendFull()` now come from the language keys
+  `COM_JTG_LEVEL_NAME_*` and `COM_JTG_LEVEL_DESC_*` (`T`, `E`, `EE`, `EEA`,
+  `F`, `EAI_F`, `EAI_PD`) in the en-GB and it-IT common language files, so a
+  site can replace them with Joomla language overrides.
+
 ## 0.10.0 (v0.10.0-fork.1) - 2026-12-26
 
 ### Changed
