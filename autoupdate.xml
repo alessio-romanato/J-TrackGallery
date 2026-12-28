@@ -5,11 +5,11 @@
 		<description>J!TrackGallery component</description>
 		<element>com_jtg</element>
 		<type>component</type>
-		<version>0.10.0</version>
+		<version>0.10.1</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.0-fork.1/com_jtg.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.1-fork.1/com_jtg.zip</downloadurl>
 		</downloads>
-		<sha256>10cd17fed33e59b4fc64d7203d521a1fcb2d0d54c5b7a6c11c076e5b14964b51</sha256>
+		<sha256>44efe1e8f7e3bc8ddc2e6c065e3fea55fe20a49a78600ed16ab4f13c04df91bb</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -18,11 +18,11 @@
 		<description>J!TrackGallery map plugin</description>
 		<element>jtrackgallery_maps</element>
 		<type>plugin</type>
-		<version>0.10.0</version>
+		<version>0.10.1</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.0-fork.1/plg_jtrackgallery_maps.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.1-fork.1/plg_jtrackgallery_maps.zip</downloadurl>
 		</downloads>
-		<sha256>29582d90098b6fa45d8c13333ab52e3bca9e7f02cd20ccc15a3b939bfb027c13</sha256>
+		<sha256>d443db025337abf1dba05e5cf50f952aad157f8d7c8ef8197b780d085453e8e5</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -32,11 +32,11 @@
 		<element>mod_jtrackgallery_latest</element>
 		<type>module</type>
 		<client>site</client>
-		<version>0.10.0</version>
+		<version>0.10.1</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.0-fork.1/mod_jtrackgallery_latest.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.1-fork.1/mod_jtrackgallery_latest.zip</downloadurl>
 		</downloads>
-		<sha256>881d0f1591464680f96d405b6bf984dfbad71776caa1e06e8076e209bb10121d</sha256>
+		<sha256>abe021f333b61e7544f472a70848ad0d50b00d3c1d95868b98c2e733c8571c69</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -46,11 +46,11 @@
 		<element>mod_jtrackgallery_stats</element>
 		<type>module</type>
 		<client>site</client>
-		<version>0.10.0</version>
+		<version>0.10.1</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.0-fork.1/mod_jtrackgallery_stats.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.1-fork.1/mod_jtrackgallery_stats.zip</downloadurl>
 		</downloads>
-		<sha256>8197be491dbd007250a0a66375eb46de1661dd048d6ac3c161cdb5f887d519ff</sha256>
+		<sha256>65e954c7bff18e5ca49436001b6a6e43111bd44b8a678160d93bf6770f7c188b</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
@@ -60,11 +60,11 @@
 		<element>mod_jtrackgallery_closest</element>
 		<type>module</type>
 		<client>site</client>
-		<version>0.10.0</version>
+		<version>0.10.1</version>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.0-fork.1/mod_jtrackgallery_closest.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/alessio-romanato/J-TrackGallery/releases/download/v0.10.1-fork.1/mod_jtrackgallery_closest.zip</downloadurl>
 		</downloads>
-		<sha256>aff9e83ad86bdb8aea0697e8f3735429d1730694c01553ef9ab1bb809835316d</sha256>
+		<sha256>524d68d62697db4effd42d08f4206c9f8173b322fd741e3a3009e4c9ea4e5266</sha256>
 		<targetplatform name="joomla" version="[456]\." />
 		<php_minimum>7.1</php_minimum>
 	</update>
