@@ -70,7 +70,7 @@ Waypoints are displayed by icons on the map. The icon is set by the `<sym>` xml 
 ## Waypoint photos
 
 In the backend track editor, the block "Photos for waypoints" lets you select one photo of the track for each `<wpt>` waypoint of the GPX file. Only photos already uploaded for the track can be selected.
-- The associations are stored in the table `#__jtg_wpt_photos` (track id, waypoint latitude and longitude with 6 decimals, waypoint name and photo id). The component install script does not create this table: create it before using the feature.
+- The associations are stored in the table `#__jtg_wpt_photos` (track id, waypoint latitude and longitude with 6 decimals, waypoint name and photo id). The table is created by `sql/install.sql` and by the upgrade script `sql/upgrade/0.10.1.sql` (existing sites), and dropped by `sql/uninstall.sql`.
 - The key is the pair of waypoint coordinates at 6 decimals. If the GPX waypoint is moved, the association no longer matches.
 - On the track map, the waypoint popup shows a thumbnail of the photo that links to the full image.
 - When a photo or a track is deleted, the related associations are removed.

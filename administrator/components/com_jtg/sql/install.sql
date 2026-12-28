@@ -112,6 +112,19 @@ CREATE TABLE IF NOT EXISTS `#__jtg_photos` (
 	FOREIGN KEY (trackID) REFERENCES #__jtg_files (id)
 ) ENGINE=MyISAM	DEFAULT CHARSET=utf8;
 
+CREATE TABLE IF NOT EXISTS `#__jtg_wpt_photos` (
+	`id` int NOT NULL AUTO_INCREMENT,
+	`track_id` int NOT NULL,
+	`wpt_lat` decimal(10,6) NOT NULL,
+	`wpt_lon` decimal(10,6) NOT NULL,
+	`wpt_name` varchar(255) NOT NULL DEFAULT '',
+	`photo_id` int NOT NULL,
+	PRIMARY KEY (`id`),
+	UNIQUE KEY `uniq_wpt` (`track_id`, `wpt_lat`, `wpt_lon`),
+	KEY `track_id` (`track_id`),
+	KEY `photo_id` (`photo_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS `#__jtg_votes` (
 	`id` int(10) NOT NULL AUTO_INCREMENT,
 	`trackid` int(10) NOT NULL,

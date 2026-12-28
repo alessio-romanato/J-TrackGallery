@@ -6,11 +6,16 @@ All changes are under GNU GPL v3; see gpl-3.0.txt.
 ## Unreleased
 
 ### Added
+- Component installer: `sql/install.sql` and the new upgrade script
+  `sql/upgrade/0.10.1.sql` create the table `#__jtg_wpt_photos` (waypoint photo
+  associations); `sql/uninstall.sql` drops it. New installations and existing
+  sites get the table without manual SQL.
 - Language keys `COM_JTG_LEVEL_TITLE`, `COM_JTG_DETAILS_TITLE`,
   `COM_JTG_ELEVATION_GAIN`, `COM_JTG_ELEVATION_GAIN_POS`,
   `COM_JTG_ELEVATION_GAIN_NEG` in the en-GB and it-IT common language files.
 
 ### Changed
+- Version 0.10.1 for the component, plugin, modules and package manifests.
 - Difficulty legend: level names and descriptions in
   `JtgHelper::getLevelLegendFull()` now come from the language keys
   `COM_JTG_LEVEL_NAME_*` and `COM_JTG_LEVEL_DESC_*` (`T`, `E`, `EE`, `EEA`,

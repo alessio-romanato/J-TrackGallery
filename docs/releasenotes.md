@@ -11,6 +11,7 @@ More detailed release notes can be found on the [Github Release page](https://gi
 
 Fork releases (changes with respect to upstream are listed in [CHANGELOG.md](https://github.com/alessio-romanato/J-TrackGallery/blob/develop/CHANGELOG.md)):
 
+- 0.10.1 (`v0.10.1-fork.1`, Dec 2026): the component installer creates the table `#__jtg_wpt_photos` (waypoint photos) in `sql/install.sql` and in the new upgrade script `sql/upgrade/0.10.1.sql`; `sql/uninstall.sql` drops it. Existing sites get the table on update.
 - 0.10.0 (`v0.10.0-fork.1`, Dec 2026): the fork uses its own version numbers; update server and download URLs point to the fork; SHA-256 checksums in `autoupdate.xml`. No functional change with respect to 0.9.38.
 - 0.9.38 (`v0.9.38-fork.1`, `v0.9.38-fork.2`, Dec 2026): project links point to the fork; SHA-256 checksums in `autoupdate.xml`.
 - Dec 2026 changes: waypoint photos in the track editor and in the map popup, dual-range filters for distance and elevation gain, hiking difficulty legend with language keys, two-way sync between the map pointer and the elevation chart, label strings moved to language keys, fix for GPX filenames with spaces or non-ASCII characters.
