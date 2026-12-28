@@ -78,7 +78,7 @@ img.olTileImage {
 	max-width: none !important;
 }
 
-/* Toolbar di ricerca: stesso stile della pagina Elenco tracce */
+/* Search toolbar: same style as the track list page */
 .js-stools{background:#fff;border:1px solid #dee2e6;border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .js-stools .js-stools-container-bar{padding:0}
 .js-stools .btn-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;justify-content:flex-start}
@@ -124,7 +124,7 @@ img.olTileImage {
 	.js-stools .js-stools-field-filter{width:100%}
 }
 
-/* Blocchi tracce recenti/popolari: stesse card dell'Elenco tracce */
+/* Recent/popular tracks blocks: same cards as the track list */
 .jtg-block__title{font-size:1.1rem;color:#12406b;font-weight:700;margin:1.75rem 0 .75rem}
 .jtg-list{margin:.75rem 0 1.5rem}
 .jtg-list__table{width:100%;border-collapse:collapse;background:#fff}
@@ -195,8 +195,8 @@ else
 // Karten-Auswahl END
 
 /*
- * Blocchi "Tracce recenti" e "Tracce più popolari":
- * stesse card dell'elenco tracce (difficoltà, dislivello, lunghezza).
+ * "Recent tracks" and "Most popular tracks" blocks:
+ * same cards as the track list (difficulty, elevation difference, length).
  */
 $blocks = array();
 
@@ -241,15 +241,15 @@ foreach ($blocks as $block)
 					$levelRaw = JtgHelper::formatLevel($track->level, $this->cfg);
 					$levelParts = explode(' - ', strip_tags((string) $levelRaw));
 					$level = trim(end($levelParts));
-					// in produzione le etichette livello includono la descrizione ("E (escursionistica)")
+					// level labels may include a description, e.g. "E (hiking)"
 					if (preg_match('/^\s*(EAI-PD|EAI-F|EEA|EE|E|T|F)\b/u', $level, $levelMatch)) {
 						$level = $levelMatch[1];
 					}
 				}
 				$levelDescriptions = JtgHelper::getLevelLegend();
 				$levelTitle = $level && isset($levelDescriptions[$level])
-					? 'Difficoltà ' . $level . ' – ' . $levelDescriptions[$level]
-					: 'Livello di difficoltà';
+					? Text::sprintf('COM_JTG_LEVEL_TITLE', $level, $levelDescriptions[$level])
+					: Text::_('COM_JTG_LEVEL');
 				$eleAsc = isset($track->ele_asc) && $track->ele_asc ? (int)$track->ele_asc : null;
 				$eleDesc = isset($track->ele_desc) && $track->ele_desc ? (int)$track->ele_desc : null;
 				$dislivello = '';
@@ -262,8 +262,8 @@ foreach ($blocks as $block)
 				<tr class="jtg-list__row">
 					<td class="jtg-list__name"><a href="<?php echo $link; ?>"><?php echo $title; ?></a></td>
 					<td class="jtg-list__cell jtg-list__cell--center jtg-list__level"><?php echo $level ? '<span class="jtg-list__level-badge" title="' . $levelTitle . '" aria-label="' . $levelTitle . '">' . htmlentities($level) . '</span>' : '-'; ?></td>
-					<td class="jtg-list__cell jtg-list__ele"><?php echo $dislivello ? '<span class="visually-hidden">Dislivello: </span>' . $dislivello : '-'; ?></td>
-					<td class="jtg-list__cell jtg-list__distance"><span class="visually-hidden">Lunghezza: </span><?php echo $distance; ?></td>
+					<td class="jtg-list__cell jtg-list__ele"><?php echo $dislivello ? '<span class="visually-hidden">' . Text::_('COM_JTG_ELEVATION_GAIN') . ': </span>' . $dislivello : '-'; ?></td>
+					<td class="jtg-list__cell jtg-list__distance"><span class="visually-hidden"><?php echo Text::_('COM_JTG_FILTER_DISTANCE'); ?>: </span><?php echo $distance; ?></td>
 				</tr>
 			<?php } ?>
 			</tbody>

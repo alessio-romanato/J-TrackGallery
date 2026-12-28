@@ -61,13 +61,13 @@ class JtgMapHelper {
 	}
 
 	/**
-	 * HTML delle foto associate ai waypoint della traccia, per il popup della mappa.
+	 * HTML of the photos associated with the track waypoints, for the map popup.
 	 *
 	 * @param   integer  $trackid    track ID in database
 	 * @param   gpsClass $gpsTrack   parsed GPS file
-	 * @param   array    $imageList  immagini della traccia (#__jtg_photos)
+	 * @param   array    $imageList  track images (#__jtg_photos)
 	 *
-	 * @return array mappa GPSData::wptKey(lat, lon) => HTML della foto
+	 * @return array map GPSData::wptKey(lat, lon) => photo HTML
 	 */
 	static public function parseWptPhotos($trackid, $gpsTrack, $imageList)
 	{
@@ -92,7 +92,7 @@ class JtgMapHelper {
 		}
 		catch (\Throwable $e)
 		{
-			// Tabella #__jtg_wpt_photos non ancora creata (file deployati prima della tabella)
+			// #__jtg_wpt_photos table not created yet (files deployed before the table)
 			return $wptPhotos;
 		}
 
@@ -126,14 +126,14 @@ class JtgMapHelper {
 			}
 			else
 			{
-				// Miniatura assente: fallback all'immagine intera (stessa logica del layout traccia)
+				// Thumbnail missing: fall back to the full image (same logic as the track layout)
 				$thumbUrl = $httppath . rawurlencode($image->filename);
 			}
 
 			$fullUrl = $httppath . rawurlencode($image->filename);
 			$alt = (!empty($image->title)) ? $image->title : $image->filename;
 
-			// Solo doppi apici: l'HTML finisce in una stringa JS tra apici singoli (GPSData::parseWPs)
+			// Double quotes only: the HTML ends up in a single-quoted JS string (GPSData::parseWPs)
 			$html = '<br><a href="' . htmlspecialchars($fullUrl, ENT_QUOTES) . '" target="_blank" rel="noopener">'
 				. '<img src="' . htmlspecialchars($thumbUrl, ENT_QUOTES) . '" alt="' . htmlspecialchars($alt, ENT_QUOTES) . '"'
 				. ' style="max-height:120px;max-width:100%;margin-top:4px"></a>';

@@ -1460,7 +1460,7 @@ static public function autoRotateImage($image) {
 	/**
 	 * Difficulty levels: code, name and short description from language keys.
 	 *
-	 * @return array sigla => [nome, descrizione]
+	 * @return array code => [name, description]
 	 */
 	static public function getLevelLegendFull()
 	{
@@ -1476,7 +1476,7 @@ static public function autoRotateImage($image) {
 	}
 
 	/**
-	 * Scala CAI: sigla e nome, condivise da badge e tooltip.
+	 * Difficulty scale: code and name, shared by badge and tooltip.
 	 *
 	 * @return array
 	 */
@@ -1493,7 +1493,7 @@ static public function autoRotateImage($image) {
 	}
 
 	/**
-	 * Legenda della difficoltà, sempre visibile, condivisa da elenco e dettaglio.
+	 * Difficulty legend, always visible, shared by list and detail.
 	 *
 	 * @return string
 	 */

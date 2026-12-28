@@ -441,11 +441,11 @@ class FilesModel extends AdminModel
 	}
 
 	/**
-	 * foto associate ai waypoint della traccia (#__jtg_wpt_photos)
+	 * photos associated with the track waypoints (#__jtg_wpt_photos)
 	 *
 	 * @param   integer  $trackId  Track id
 	 *
-	 * @return  array  mappa GPSData::wptKey(lat, lon) => photo_id
+	 * @return  array  map GPSData::wptKey(lat, lon) => photo_id
 	 */
 	public function getWptPhotos($trackId)
 	{
@@ -460,7 +460,7 @@ class FilesModel extends AdminModel
 		}
 		catch (\Throwable $e)
 		{
-			// Tabella non ancora creata (file deployati prima della tabella)
+			// Table not created yet (files deployed before the table)
 			return $wptPhotos;
 		}
 
@@ -476,7 +476,7 @@ class FilesModel extends AdminModel
 	}
 
 	/**
-	 * salva le foto associate ai waypoint della traccia (idempotente: cancella e reinserisce)
+	 * save the photos associated with the track waypoints (idempotent: delete and reinsert)
 	 *
 	 * @param   integer  $trackId  Track id
 	 *
@@ -486,8 +486,8 @@ class FilesModel extends AdminModel
 	{
 		$input = Factory::getApplication()->input;
 
-		// Il blocco «Foto sui punti di passaggio» invia sempre wptphotos_sent:
-		// senza questo campo (altre chiamate a updateFile) le associazioni non si toccano.
+		// The "Photos for waypoints" block always sends wptphotos_sent:
+		// without this field (other calls to updateFile) the associations are left untouched.
 		if (!$input->getInt('wptphotos_sent', 0))
 		{
 			return;
@@ -498,7 +498,7 @@ class FilesModel extends AdminModel
 		$wptphoto = $input->get('wptphoto', array(), 'array');
 		$wptname = $input->get('wptname', array(), 'array');
 
-		// Foto valide: solo #__jtg_photos della stessa traccia
+		// Valid photos: only #__jtg_photos of the same track
 		$query = "SELECT id FROM #__jtg_photos WHERE trackID = " . $trackId;
 		$db->setQuery($query);
 		$validPhotos = array_map('intval', (array) $db->loadColumn());
@@ -567,7 +567,7 @@ class FilesModel extends AdminModel
 			}
 			catch (\Throwable $e)
 			{
-				// Associazione duplicata o errore DB: il salvataggio traccia non si blocca
+				// Duplicate association or DB error: saving the track does not fail
 			}
 		}
 	}
@@ -751,7 +751,7 @@ class FilesModel extends AdminModel
 				return false;
 			}
 
-			// Elimina anche le associazioni foto-waypoint delle tracce cancellate
+			// Also delete the photo-waypoint associations of deleted tracks
 			try
 			{
 				$this->_db->setQuery('DELETE FROM #__jtg_wpt_photos WHERE track_id IN ( ' . $cids . ' )');
@@ -759,7 +759,7 @@ class FilesModel extends AdminModel
 			}
 			catch (\Throwable $e)
 			{
-				// Tabella #__jtg_wpt_photos assente: nessuna associazione da pulire
+				// #__jtg_wpt_photos table missing: no association to clean
 			}
 		}
 
@@ -1744,7 +1744,7 @@ class FilesModel extends AdminModel
 					echo $db->stderr();
 				}
 
-				// Rimuove l'eventuale associazione foto-waypoint della foto eliminata
+				// Remove any photo-waypoint association of the deleted photo
 				try
 				{
 					$db->setQuery("DELETE FROM #__jtg_wpt_photos WHERE photo_id = " . (int) $image->id);

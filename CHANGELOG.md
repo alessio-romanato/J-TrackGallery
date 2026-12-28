@@ -5,12 +5,21 @@ All changes are under GNU GPL v3; see gpl-3.0.txt.
 
 ## Unreleased
 
+### Added
+- Language keys `COM_JTG_LEVEL_TITLE`, `COM_JTG_DETAILS_TITLE`,
+  `COM_JTG_ELEVATION_GAIN`, `COM_JTG_ELEVATION_GAIN_POS`,
+  `COM_JTG_ELEVATION_GAIN_NEG` in the en-GB and it-IT common language files.
+
 ### Changed
 - Difficulty legend: level names and descriptions in
   `JtgHelper::getLevelLegendFull()` now come from the language keys
   `COM_JTG_LEVEL_NAME_*` and `COM_JTG_LEVEL_DESC_*` (`T`, `E`, `EE`, `EEA`,
   `F`, `EAI_F`, `EAI_PD`) in the en-GB and it-IT common language files, so a
   site can replace them with Joomla language overrides.
+- Track detail and map templates: hardcoded Italian labels moved to the new
+  language keys (level tooltip, details heading, elevation difference, distance,
+  accessible labels).
+- Code comments in the component translated to English.
 
 ## 0.10.0 (v0.10.0-fork.1) - 2026-12-26
 
@@ -57,7 +66,7 @@ All changes are under GNU GPL v3; see gpl-3.0.txt.
   elevation gain, min/max elevation query filters, simplified filter forms (tags and
   category fields removed), filter labels and navigation labels (Map, Track list).
 - Difficulty legend helpers: `JtgHelper::getLevelLegendFull()`,
-  `getLevelLegend()`, `getLevelLegendHtml()` with the CAI hiking scale
+  `getLevelLegend()`, `getLevelLegendHtml()` with the hiking difficulty scale
   (T, E, EE, EEA, F, EAI-F, EAI-PD) and the `COM_JTG_LEVEL_LEGEND` string.
 - Track detail and list/map templates: custom detail card (difficulty badge,
   elevation gains, distance), level badge with legend accordion, GPX download only,

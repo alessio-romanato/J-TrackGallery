@@ -140,7 +140,7 @@ img.olTileImage {
 .olPopup img { max-width: none !important;
 }
 
-/* Card in stile elenco tracce */
+/* Card styled like the track list */
 .jtg-card{background:#fff;border:1px solid #dee2e6;border-radius:12px;padding:1rem;margin:0 0 1rem;box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;box-sizing:border-box}
 .gps-info.jtg-card{display:block}
 #profile.jtg-card{margin-top:1rem}
@@ -184,7 +184,7 @@ img.olTileImage {
 	$graphJS = "";
 	if (isset($this->gpsTrack))
 	{
-		// Solo altimetria: velocità/pace disattivate a livello di template
+		// Elevation profile only: speed/pace disabled at template level
 		$graphParams = clone $this->params;
 		$graphParams->set('jtg_param_show_speedchart', 0);
 		$graphCfg = clone $this->cfg;
@@ -204,7 +204,7 @@ img.olTileImage {
 
 $user = $app->getIdentity();
 $showDownload = $this->canDo->get('jtg.download') && (bool) $this->params->get("jtg_param_offer_download_gpx");
-	// card "Dettagli": righe altimetriche solo con dati GPS, il download è indipendente
+	// "Details" card: elevation rows only with GPS data, the download is independent
 	$gpsInfo = $gps_info && isset($this->gpsTrack);
 	$levelBadge = '';
 	$dist = '';
@@ -215,16 +215,16 @@ $showDownload = $this->canDo->get('jtg.download') && (bool) $this->params->get("
 			$levelRaw = JtgHelper::formatLevel($this->track->level, $this->cfg);
 			$levelParts = explode(' - ', strip_tags((string) $levelRaw));
 			$levelLetter = trim(end($levelParts));
-			// in produzione le etichette livello includono la descrizione ("E (escursionistica)")
+			// level labels may include a description, e.g. "E (hiking)"
 			if (preg_match('/^\s*(EAI-PD|EAI-F|EEA|EE|E|T|F)\b/u', $levelLetter, $levelMatch))
 			{
 				$levelLetter = $levelMatch[1];
 			}
 			$levelDescriptions = JtgHelper::getLevelLegendFull();
 			$levelTitle = isset($levelDescriptions[$levelLetter])
-				? 'Difficoltà ' . $levelLetter . ' – ' . $levelDescriptions[$levelLetter][0]
-				: 'Livello di difficoltà';
-			// voce legenda per l'accordion del dettaglio: [nome, descrizione]
+				? Text::sprintf('COM_JTG_LEVEL_TITLE', $levelLetter, $levelDescriptions[$levelLetter][0])
+				: Text::_('COM_JTG_LEVEL');
+			// legend entry for the detail accordion: [name, description]
 			$levelEntry = isset($levelDescriptions[$levelLetter]) ? $levelDescriptions[$levelLetter] : null;
 			$levelBadge = '<span class="jtg-level-badge" title="' . $levelTitle . '" aria-label="' . $levelTitle . '">'
 				. htmlentities($levelLetter) . '</span>';
@@ -256,7 +256,7 @@ function toggleLevelLegend() {
 }
 </script>
 <div class="gps-info-cont jtg-card">
-	<div class="gps-subheadline">Dettagli</div>
+	<div class="gps-subheadline"><?php echo Text::_('COM_JTG_DETAILS_TITLE'); ?></div>
 <?php if ($gpsInfo) { ?>
 	<dl class="jtg-info-rows">
 <?php if ($levelBadge && $levelEntry) { ?>
@@ -282,32 +282,32 @@ function toggleLevelLegend() {
 		</div>
 <?php } ?>
 <?php
-	// un solo dislivello diverso da 0: unica riga "Dislivello"
+	// only one non-zero elevation difference: single "Elevation difference" row
 	$eleAsc = (float) $this->track->ele_asc;
 	$eleDesc = (float) $this->track->ele_desc;
 ?>
 <?php if ($eleAsc != 0) { ?>
 		<div class="jtg-info-row">
-			<dt><?php echo ($eleDesc == 0) ? 'Dislivello' : 'Dislivello positivo'; ?></dt>
+			<dt><?php echo ($eleDesc == 0) ? Text::_('COM_JTG_ELEVATION_GAIN') : Text::_('COM_JTG_ELEVATION_GAIN_POS'); ?></dt>
 			<dd><span class="jtg-ele-icon" aria-hidden="true">&#8599;</span> <?php echo $eleAsc; ?> m</dd>
 		</div>
 <?php } ?>
 <?php if ($eleDesc != 0) { ?>
 		<div class="jtg-info-row">
-			<dt><?php echo ($eleAsc == 0) ? 'Dislivello' : 'Dislivello negativo'; ?></dt>
+			<dt><?php echo ($eleAsc == 0) ? Text::_('COM_JTG_ELEVATION_GAIN') : Text::_('COM_JTG_ELEVATION_GAIN_NEG'); ?></dt>
 			<dd><span class="jtg-ele-icon" aria-hidden="true">&#8600;</span> <?php echo $eleDesc; ?> m</dd>
 		</div>
 <?php } ?>
 <?php if ($dist) { ?>
 		<div class="jtg-info-row">
-			<dt>Distanza</dt>
+			<dt><?php echo Text::_('COM_JTG_DISTANCE'); ?></dt>
 			<dd><?php echo $dist; ?></dd>
 		</div>
 <?php } ?>
 	</dl>
 <?php } ?>
 <?php if ($showDownload) { ?>
-	<!-- solo GPX convertito da J!TrackGallery: originale/KML/TCX disattivati a livello di template -->
+	<!-- GPX only, converted by J!TrackGallery: original/KML/TCX disabled at template level -->
 	<form name="adminForm" id="adminForm" method="post"
 		action="<?php echo Route::_("index.php?option=com_jtg&controller=track&task=download"); ?>">
 		<div class="block-text">
@@ -385,7 +385,7 @@ function toggleLevelLegend() {
 
 if ($this->track->description)
 {
-	// senza headline "Descrizione": solo il testo
+	// no "Description" headline: text only
 	echo $this->parseTemplate("description", $this->track->description);
 }
 else

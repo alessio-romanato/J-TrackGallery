@@ -19,9 +19,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 
 /**
- * Slider doppio (min/max) usato dai filtri distanza/dislivello.
+ * Dual (min/max) slider used by the distance/elevation filters.
  *
- * Attributi: source (distance|ele_asc), unit (km|m).
+ * Attributes: source (distance|ele_asc), unit (km|m).
  */
 class JtgrangeField extends NumberField
 {
@@ -33,14 +33,14 @@ class JtgrangeField extends NumberField
 	protected $type = 'JtgRange';
 
 	/**
-	 * Cache dei limiti per source.
+	 * Bounds cache per source.
 	 *
 	 * @var    array
 	 */
 	private static $bounds = array();
 
 	/**
-	 * Script JS emesso una sola volta per pagina.
+	 * JS script emitted only once per page.
 	 *
 	 * @var    boolean
 	 */
@@ -107,7 +107,7 @@ class JtgrangeField extends NumberField
 	}
 
 	/**
-	 * Escape per attributi HTML.
+	 * Escape for HTML attributes.
 	 *
 	 * @return  string
 	 */
@@ -117,7 +117,7 @@ class JtgrangeField extends NumberField
 	}
 
 	/**
-	 * Limiti calcolati dal valore massimo reale nel database.
+	 * Bounds calculated from the actual maximum value in the database.
 	 *
 	 * @return  array  min, max, step
 	 */
@@ -155,7 +155,7 @@ class JtgrangeField extends NumberField
 	}
 
 	/**
-	 * Formatta il valore in base al passo.
+	 * Format the value according to the step.
 	 *
 	 * @return  string
 	 */
@@ -167,7 +167,7 @@ class JtgrangeField extends NumberField
 	}
 
 	/**
-	 * JS condiviso per sincronizzare le due maniglie.
+	 * Shared JS to synchronize the two handles.
 	 *
 	 * @return  string
 	 */

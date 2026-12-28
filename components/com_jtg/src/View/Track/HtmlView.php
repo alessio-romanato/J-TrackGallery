@@ -209,7 +209,7 @@ class HtmlView extends JtgView
 			$document->addScript( Uri::root(true) . '/components/com_jtg/assets/js/jtg.js',array('version'=>'auto'));
 			$document->addScript( Uri::root(true) . '/components/com_jtg/assets/js/geolocation.js',array('version'=>'auto'));
 			if ($this->params->get('jtg_param_disable_map_animated_cursor') == 0) {
-				// busta cache ad ogni load: il file non ha fingerprint
+				// bust cache on every load: the file has no fingerprint
 				$document->addScript(Uri::root(true) . '/components/com_jtg/assets/js/animatedCursor.js', array('version' => time()));
 			}
 			$this->track = $model->getItem( $this->id );

@@ -264,7 +264,7 @@ if ($this->id >= 1)
 				</td>
 			</tr>
 			<?php
-			// Blocco «Foto sui punti di passaggio»: solo in modifica e solo se il GPX ha waypoint
+			// "Photos for waypoints" block: edit view only, and only if the GPX has waypoints
 			if ($this->id >= 1 && isset($gpsData) && !empty($gpsData->wps))
 			{
 				$wptPhotoMap = isset($this->wptPhotos) ? $this->wptPhotos : array();
@@ -317,7 +317,7 @@ if ($this->id >= 1)
 									}
 									else
 									{
-										// Miniatura assente: fallback all'immagine intera
+										// Thumbnail missing: fall back to the full image
 										$imgThumbUrl = $wptImgPath . rawurlencode($image->filename);
 									}
 									$imgSelected = ($wptSelected === (int) $image->id);
@@ -382,7 +382,7 @@ if ($this->id >= 1)
 			@media (max-width: 640px) { .jtg-wpt-photo-select { flex-basis: 100%; } }
 			</style>
 			<script type="text/javascript">
-			// Aggiorna l'anteprima miniatura della riga selezionata
+			// Update the thumbnail preview of the selected row
 			var jtgWptPhotoChange = function (select) {
 				var row = select.closest ? select.closest('.jtg-wpt-photo-row') : null;
 				if (row) {
@@ -395,7 +395,7 @@ if ($this->id >= 1)
 				}
 				jtgWptPhotoUpdateCount();
 			};
-			// Aggiorna il contatore «Già associati: N di M»
+			// Update the "Already assigned: N of M" counter
 			var jtgWptPhotoUpdateCount = function () {
 				var rows = document.querySelectorAll('.jtg-wpt-photo-row');
 				var assigned = 0;
@@ -410,7 +410,7 @@ if ($this->id >= 1)
 				}
 			};
 			(function () {
-				// Collegamento mappa ↔ riga: hover/focus riga → cerchio sul marker; clic sul marker → riga attiva
+				// Map ↔ row link: row hover/focus → circle on the marker; click on the marker → active row
 				if (typeof wpLayer === 'undefined' || !wpLayer || typeof ol === 'undefined' || typeof jtgMap === 'undefined') { return; }
 				var rows = document.querySelectorAll('.jtg-wpt-photo-row');
 				var features = wpLayer.getSource().getFeatures();

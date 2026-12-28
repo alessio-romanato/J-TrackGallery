@@ -1461,11 +1461,11 @@ class GPSData
 	}
 
 	/**
-	 * Chiave coordinata waypoint per le associazioni foto (#__jtg_wpt_photos).
-	 * Interi a 6 decimali: evita il punto, che PHP converte in underscore nei nomi dei campi POST.
+	 * Waypoint coordinate key for photo associations (#__jtg_wpt_photos).
+	 * Integers with 6 decimals: avoids the dot, which PHP converts to underscore in POST field names.
 	 *
-	 * @param   float  $lat  latitudine
-	 * @param   float  $lon  longitudine
+	 * @param   float  $lat  latitude
+	 * @param   float  $lon  longitude
 	 *
 	 * @return string
 	 */
@@ -1477,7 +1477,7 @@ class GPSData
 	/**
 	 * function_description
 	 *
-	 * @param   array  $wptPhotos  mappa wptKey => HTML foto da mostrare nel popup del waypoint
+	 * @param   array  $wptPhotos  map wptKey => photo HTML to show in the waypoint popup
 	 * @return (int) Anzahl
 	 */
 	public function parseWPs($wptPhotos = array())
@@ -1533,7 +1533,7 @@ class GPSData
 				$wpcode .= "<br /><b>" . Text::_('COM_JTG_ELEVATION') . " :</b> " . round((float)$wp->ele, 1) . " m<small>";
 			}
 
-			// Foto associata al waypoint (HTML già escapato da JtgMapHelper::parseWptPhotos)
+			// Photo associated with the waypoint (HTML already escaped by JtgMapHelper::parseWptPhotos)
 			$wptKey = self::wptKey($wp->lat, $wp->lon);
 			if (!empty($wptPhotos[$wptKey]))
 			{
