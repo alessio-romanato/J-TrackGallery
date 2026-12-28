@@ -6,7 +6,7 @@ nav_order: 1
 
 J!TrackGallery is a Joomla Track Gallery component, which allows to store and display GPS track data and photos.
 
-Our Goal is to provide a non commercial, free, open source, GNU/GPL2 licensed component for Joomla 3.9, 4.x and 5.x. The code is likely to work on older versions of Joomla, but has not been tested thoroughly.
+Our Goal is to provide a non commercial, free, open source, GNU GPL v3 licensed component for Joomla 4, 5 and 6. The code is likely to work on older versions of Joomla, but has not been tested thoroughly.
 
 The main features are:
 - Upload and edit GPS tracks (GPX tracks/routes, KML, TCX format) via frontend or backend (administrator view)
@@ -14,6 +14,10 @@ The main features are:
 - Basic features (distance altitude, time) for each track are calculated from the GPS track
 - Add a description, category information, tags, difficulty level etc
 - Add photos to each track; geotagged images are shown on the map
+- Associate a track photo to a GPX waypoint (backend); the waypoint popup on the map shows the photo thumbnail
+- Filters for distance and elevation gain with dual-range sliders (track list and map)
+- Hiking difficulty legend with names and descriptions from language keys, so they can be changed with Joomla language overrides
+- Two-way sync between the map pointer and the elevation chart
 - Frontend provides functionality for rating and commenting
 - Support for SEO/SEF URLs
 - Appearance can be tweaked via css templates (partial support)
@@ -23,6 +27,7 @@ The main features are:
 - To see the frontend, please look here for [Joomla 3](https://jtrackgallery.gta-trek.eu/) and [Joomla 5](https://jtrackgalleryj4.gta-trek.eu/)
 - Documentation pages can be found [here](https://github.com/alessio-romanato/J-TrackGallery/tree/develop/docs)
 - The code is hosted on [github](https://github.com/alessio-romanato/J-TrackGallery): [list of releases](https://github.com/alessio-romanato/J-TrackGallery/releases) and [release notes](releasenotes)
+- This is a fork of [MasterVanLeeuwen/J-TrackGallery](https://github.com/MasterVanLeeuwen/J-TrackGallery); changes with respect to upstream are listed in [CHANGELOG.md](https://github.com/alessio-romanato/J-TrackGallery/blob/develop/CHANGELOG.md)
 - J-TrackGallery is has also been submitted to the [Joomla extension directory](https://extensions.joomla.org/index.php?option=com_jed&view=extension&layout=default&id=15190&Itemid=145)
 - For bug reports etc to this version, use the [github issues page](https://github.com/alessio-romanato/J-TrackGallery/issues)
 - The [J!TrackGallery maps plugin](plugin) can be used to show GPS tracks in Joomla articles or other components
@@ -44,5 +49,4 @@ The J!TrackGallery provides several _views_ which present the tracks in differen
 The [plugin](plugin) (`plg_jtrackgallery_maps.zip`) provides the possibility to show GPS tracks on a map on other pages, for example in Joomla! articles.
 
 Three *modules* (`mod_jtg_stats.zip`, `mod_jtg_latest.zip`, `mod_jtg_closest.zip`) provide functionality to show a list of the most popular tracks, the most recent tracks and list of tracks near a given point in a fixed location on each page.
-
 

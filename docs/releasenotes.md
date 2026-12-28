@@ -9,6 +9,12 @@ nav_order: 10
 
 More detailed release notes can be found on the [Github Release page](https://github.com/alessio-romanato/J-TrackGallery/releases)
 
+Fork releases (changes with respect to upstream are listed in [CHANGELOG.md](https://github.com/alessio-romanato/J-TrackGallery/blob/develop/CHANGELOG.md)):
+
+- 0.10.0 (`v0.10.0-fork.1`, Dec 2026): the fork uses its own version numbers; update server and download URLs point to the fork; SHA-256 checksums in `autoupdate.xml`. No functional change with respect to 0.9.38.
+- 0.9.38 (`v0.9.38-fork.1`, `v0.9.38-fork.2`, Dec 2026): project links point to the fork; SHA-256 checksums in `autoupdate.xml`.
+- Dec 2026 changes: waypoint photos in the track editor and in the map popup, dual-range filters for distance and elevation gain, hiking difficulty legend with language keys, two-way sync between the map pointer and the elevation chart, label strings moved to language keys, fix for GPX filenames with spaces or non-ASCII characters.
+
 0.9.36 has new support for Joomla tags and aliases for SEO/SEF URLs
 
 0.9.35 contains many bug fixes to support Joomla 4 and 5, improvements to the parsing of GPX files and a number of new configuration options to customise the appearance of the different views
@@ -37,7 +43,6 @@ Last months commits were mostly related to adding new feature and bug fix.
 
 
 ### History of J!TrackGallery  
-
 This is a continuation of the J!TrackGallery project that has been developed by Christophe Seguinot who also maintained a home/commmunity page at http://jtrackgallery.net which is no longer available.
 J!TrackGallery may be considered as a fork of [InJooosm](http://injooosm.sourceforge.net/)
 This valuable component is no longer maintained (last version is for Joomla 1.5). At the beginning of this project, I was not able to reach previous author so I decided to rename the component from InJooOSM to J!TrackGallery. 

@@ -13,6 +13,14 @@ J!TrackGallery uses:
 - Highslide to display (geotagged) photos
 - The 'gd' PHP package to perform image operations like thumbnail creation for photos
 
+#### Fork notes
+
+This repository is a fork of [MasterVanLeeuwen/J-TrackGallery](https://github.com/MasterVanLeeuwen/J-TrackGallery), maintained by Alessio Romanato. All changes with respect to upstream are listed in [CHANGELOG.md](CHANGELOG.md).
+
+- From version 0.10.0 the fork uses its own version numbers (0.10.0, then 0.10.1, 0.11.0, ...); release tags use the form `v<version>-fork.<n>`.
+- The update server and the download URLs in the manifests point to this fork; `autoupdate.xml` contains the SHA-256 checksum of each release asset.
+- Main additions: waypoint photos (backend), dual-range filters for distance and elevation gain, hiking difficulty legend with language keys, two-way sync between the map pointer and the elevation chart.
+
 #### History of J!TrackGallery  
 
 The original versions of J!TrackGallery were written by Christoph Seguinot and published on the jtrackgallery.net website. The website recently disappeared; new versions are hosted on Github.
